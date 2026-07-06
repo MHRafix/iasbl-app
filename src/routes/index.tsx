@@ -1483,12 +1483,16 @@ function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-16 md:px-8 md:pb-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Chairman — 3/12 */}
-          <div className="lg:col-span-3">
+          <div className="order-2 lg:order-1 lg:col-span-3">
             <LeaderCard
               role="Chairman"
               name="Farhad Hossain"
               title="Founder & Chairman, IASBL"
-              message="For a decade, we've helped families reach the futures they've dreamed of — legally, transparently, and with dignity."
+              message="Welcome to Immigration Advisory Service Bangladesh Limited (IASBL).
+Our journey has been built on a legacy of trust, integrity, and excellence in international recruitment and immigration advisory services. Over the years, we have proudly connected Bangladeshi talent with opportunities across Europe, North America, and Asia, earning the confidence of our clients and global partners.
+As we look to the future, our ambition is even greater. We are committed to expanding our global reach, strengthening international partnerships, and setting new standards of professionalism to create even more opportunities for generations to come.
+I warmly invite our clients, partners, and aspiring professionals to join us as we continue this journey together. With your trust and our commitment, the future of IASBL will be one of shared success, sustainable growth, and global excellence.
+Farhad Hossain"
               email="fh@iasbl.com"
               whatsapp="+8801726631567"
               photo={chairmanImg}
@@ -1496,7 +1500,7 @@ function Hero() {
           </div>
 
           {/* Main content — 6/12 */}
-          <div className="flex flex-col items-center text-center lg:col-span-6">
+          <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
               <ShieldCheck className="h-3.5 w-3.5 text-cta" />
               Government-Approved · Est. 2014
@@ -1547,7 +1551,7 @@ function Hero() {
           </div>
 
           {/* CEO — 3/12 */}
-          <div className="lg:col-span-3">
+          <div className="order-3 lg:order-3 lg:col-span-3">
             <LeaderCard
               role="CEO"
               name="Baharul Islam"
@@ -1618,7 +1622,7 @@ function About() {
     },
   ];
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-24 md:py-32 overflow-x-hidden">
       <div className="container-page grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div className="relative">
           <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/10 via-transparent to-gold/10 blur-2xl" />
@@ -1652,7 +1656,7 @@ function About() {
         <div>
           <SectionHeader
             align="left"
-            eyebrow="About IASBL"
+            eyebrow="We are IASBL"
             title="A decade of moving lives forward — legally, transparently."
             description="IASBL (International Advisory Services & Business Line) is a government-approved immigration and overseas recruitment agency. Since 2014 we have helped 5,000+ students, skilled workers, families and enterprises reach 20+ countries through licensed pathways."
           />
@@ -1676,7 +1680,7 @@ function About() {
             href="#contact"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft hover:bg-primary/90"
           >
-            Talk to an advisor <ArrowRight className="h-4 w-4" />
+            Talk to Us <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -1823,26 +1827,37 @@ function WorldMap() {
       />
 
       {countries.map((item) => (
-        <Link to={`/portugal`}>
-          <div
-            key={item.country}
-            className={`absolute ${item.position} cursor-pointer`}
-            onClick={() => {}}
-          >
+        <Link key={item.country} to="/portugal">
+          <div className={`absolute ${item.position} cursor-pointer`}>
+            {/* Ping */}
             <span
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full ${item.color} opacity-20 animate-ping`}
+              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+            h-10 w-10 md:h-16 md:w-16
+            rounded-full ${item.color} opacity-20 animate-ping`}
             />
 
+            {/* Pin */}
             <div
-              className={`relative ripple w-8 h-8 rounded-full ${item.color} flex items-center justify-center shadow-xl`}
+              className={`relative flex h-5 w-5 md:h-8 md:w-8 items-center justify-center rounded-full ${item.color} shadow-xl`}
             >
-              <MapPin className="text-white" size={13} fill="white" />
+              <MapPin className="text-white" size={10} fill="white" />
+              <MapPin className="hidden md:block text-white absolute" size={13} fill="white" />
             </div>
 
-            <div className="absolute left-9 top-0 bg-white rounded-2xl shadow-xl px-3 py-2 whitespace-nowrap">
-              <h4 className="font-bold text-md">{item.success}</h4>
+            {/* Label */}
+            <div
+              className="
+            absolute left-6 top-0
+            md:left-9
+            rounded-xl md:rounded-2xl
+            bg-white shadow-xl
+            px-2 py-1 md:px-3 md:py-2
+            whitespace-nowrap
+          "
+            >
+              <h4 className="text-[10px] md:text-lg font-bold">{item.success}</h4>
 
-              <p className="text-gray-500 text-sm">{item.country}</p>
+              <p className="text-[9px] md:text-sm text-gray-500">{item.country}</p>
             </div>
           </div>
         </Link>
@@ -1948,7 +1963,8 @@ function SuccessStories() {
           description="Live counts of clients we've placed in each destination. Hover any pin to see the number."
         />
 
-        <div className="relative mx-auto mt-16 aspect-[16/9] w-full max-w-8xl rounded-3xl border border-border   p-4 bg-[#c5d0dd] shadow-soft md:p-10">
+        {/* <div className="relative mx-auto mt-16 aspect-[16/9] w-full max-w-8xl rounded-3xl border border-border   p-4 bg-[#c5d0dd] shadow-soft md:p-10"> */}
+        <div className="relative mx-auto mt-16 w-full max-w-8xl rounded-3xl border border-border bg-[#c5d0dd] p-4 shadow-soft aspect-[4/5] lg:aspect-[16/9] md:p-10">
           <WorldMap />
         </div>
 
@@ -2194,12 +2210,12 @@ function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32">
       <div className="container-page grid gap-8 lg:grid-cols-[1fr_1fr]">
-        <div className="overflow-hidden rounded-3xl border border-border shadow-soft">
+        <div className="rounded-3xl border border-border shadow-soft">
           <iframe
             title="IASBL head office"
-            src="https://www.google.com/maps?q=Dubai%20International%20Financial%20Centre&output=embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d912.5356255589705!2d90.42297269919737!3d23.813531199999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c71ddb93ac07%3A0xb063436d05b297d9!2sAsia%20Tours%20and%20Travels!5e0!3m2!1sen!2sbd!4v1783334349866!5m2!1sen!2sbd"
             loading="lazy"
-            className="h-[420px] w-full border-0"
+            className="h-full w-full border-0 rounded-3xl"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
@@ -2207,11 +2223,11 @@ function Contact() {
           <SectionHeader align="left" eyebrow="Contact" title="Meet us — in person or online." />
           <dl className="mt-8 grid gap-4">
             {[
-              { icon: MapPin, k: "Head Office", v: "Level 12, IASBL Tower, DIFC, Dubai" },
-              { icon: MessageCircle, k: "WhatsApp", v: "+971 55 000 0000" },
+              { icon: MapPin, k: "Head Office", v: "Level 2, Jamuna Future Park, Dhaka" },
+              { icon: MessageCircle, k: "WhatsApp", v: "+880 1* *** ****" },
               { icon: Mail, k: "Email", v: "hello@iasbl.com" },
-              { icon: Phone, k: "Phone", v: "+971 4 000 0000" },
-              { icon: Clock, k: "Working Hours", v: "Mon–Sat · 9:00 – 19:00 GST" },
+              { icon: Phone, k: "Phone", v: "+880 1* *** ****" },
+              { icon: Clock, k: "Working Hours", v: "Sat-Thu · 9:00 am – 08:00 pm" },
             ].map((c) => (
               <div
                 key={c.k}

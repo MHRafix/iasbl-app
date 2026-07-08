@@ -1,21 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Award,
   BadgeCheck,
-  Briefcase,
   Building2,
   Car,
+  ChevronDown,
   Clock,
   Eye,
   FileCheck,
   Globe2,
   GraduationCap,
   Handshake,
-  Headphones,
   HeartPulse,
   Home as HomeIcon,
-  Languages,
   LifeBuoy,
   Mail,
   MapPin,
@@ -23,24 +20,19 @@ import {
   MessageCircle,
   Phone,
   Plane,
-  ShieldCheck,
   Sparkles,
   Stamp,
   Star,
   Target,
   Ticket,
   Umbrella,
-  UserCheck,
   Users,
-  Wallet,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import ceoImg from "@/assets/ceo.jpeg";
 import chairmanImg from "@/assets/chairman.jpeg";
-import gal1 from "@/assets/gallery-1.jpg";
-import gal5 from "@/assets/gallery-5.jpg";
 import {
   Accordion,
   AccordionContent,
@@ -282,15 +274,13 @@ Farhad Hossain"
               whatsapp="+8801726631567"
               photo={chairmanImg}
             />
-          </div>
-
+          </div>{" "}
           {/* Main content — 6/12 */}
           <div className="order-1 flex flex-col items-center text-center lg:order-2 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
-              <ShieldCheck className="h-3.5 w-3.5 text-cta" />
-              Government-Approved · Est. 2014
+              <Handshake className="h-3.5 w-3.5 text-cta" />
+              Your Global Migration Partner
             </div>
-
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.3] tracking-tight text-foreground sm:text-5xl md:text-6xl">
               Your passage to a <span className="text-gradient-navy">world without borders.</span>
             </h1>
@@ -324,17 +314,7 @@ Farhad Hossain"
                 </div>
               ))}
             </dl>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-cta" /> Govt. License #IMM-2014
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Award className="h-4 w-4 text-gold" /> 98% Visa Success
-              </span>
-            </div>
           </div>
-
           {/* CEO — 3/12 */}
           <div className="order-3 lg:order-3 lg:col-span-3">
             <LeaderCard
@@ -354,33 +334,6 @@ Immigration Advisory Service Bangladesh Limited (IASBL)"
             />
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Trust bar ---------- */
-
-function TrustBar() {
-  const items = [
-    { icon: ShieldCheck, label: "Government License" },
-    { icon: BadgeCheck, label: "Recruitment License" },
-    { icon: UserCheck, label: "Verified Consultants" },
-    { icon: Award, label: "98% Visa Success" },
-    { icon: LifeBuoy, label: "End-to-End Support" },
-  ];
-  return (
-    <section className="border-y border-border bg-card">
-      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-4 py-8 md:grid-cols-5 md:py-6">
-        {items.map((it) => (
-          <div
-            key={it.label}
-            className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground"
-          >
-            <it.icon className="h-5 w-5 shrink-0 text-primary" />
-            <span className="truncate">{it.label}</span>
-          </div>
-        ))}
       </div>
     </section>
   );
@@ -409,35 +362,6 @@ function About() {
   return (
     <section id="about" className="py-24 md:py-32 overflow-x-hidden">
       <div className="container-page grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div className="relative">
-          <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/10 via-transparent to-gold/10 blur-2xl" />
-          <div className="grid grid-cols-2 gap-4">
-            <img
-              src={gal1}
-              loading="lazy"
-              width={800}
-              height={1000}
-              alt="IASBL consultants with clients"
-              className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft"
-            />
-            <div className="space-y-4 pt-10">
-              <img
-                src={gal5}
-                loading="lazy"
-                width={800}
-                height={700}
-                alt="Client handshake"
-                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-soft"
-              />
-              <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-                <p className="font-display text-3xl font-bold text-primary">10+</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Years leading global migration &amp; recruitment
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
         <div>
           <SectionHeader
             align="left"
@@ -481,11 +405,6 @@ const SERVICES = [
     title: "Immigration Consultation",
     desc: "Personalized roadmap sessions with licensed advisors.",
   },
-  {
-    icon: Stamp,
-    title: "Visa Processing",
-    desc: "Filing and follow-through for every visa category.",
-  },
 
   {
     icon: GraduationCap,
@@ -502,11 +421,7 @@ const SERVICES = [
     title: "Business Visa",
     desc: "Investor, entrepreneur and start-up visa pathways.",
   },
-  {
-    icon: Globe2,
-    title: "Overseas Recruitment",
-    desc: "Direct placement into vetted global employers.",
-  },
+
   {
     icon: FileCheck,
     title: "Work Permit",
@@ -517,11 +432,7 @@ const SERVICES = [
     title: "Document Verification",
     desc: "Authenticity checks aligned to embassy standards.",
   },
-  {
-    icon: Languages,
-    title: "Translation",
-    desc: "Certified translations accepted by immigration offices.",
-  },
+
   { icon: Stamp, title: "Attestation", desc: "MoFA, HEC and apostille end-to-end handling." },
   {
     icon: HeartPulse,
@@ -565,32 +476,68 @@ function Services() {
           title="One partner. Every step of your journey."
           description="From the first eligibility check to your first week in a new country — a coordinated suite of services delivered by licensed specialists."
         />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        {/* <div className="grid gap-6 lg:grid-cols-2"> */}
+        {/* Mobile */}
+        <div className="mt-14 md:hidden divide-y divide-border rounded-2xl border border-border bg-card">
+          {SERVICES.map((s) => (
+            <details key={s.title} className="group">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <s.icon className="h-5 w-5" />
+                </div>
+
+                <span className="flex-1 font-semibold">{s.title}</span>
+
+                <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" />
+              </summary>
+
+              <div className="px-5 pb-5">
+                <p className="text-sm leading-7 text-muted-foreground">{s.desc}</p>
+
+                <a
+                  href="#consultation"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary"
+                >
+                  Learn More
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        {/* Desktop */}
+        <div className="mt-14 hidden gap-6 md:grid lg:grid-cols-2">
           {SERVICES.map((s) => (
             <article
               key={s.title}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-elevated"
+              className="group flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/30 hover:shadow-lg md:flex-row md:items-center"
             >
-              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-primary-soft opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
-                <s.icon className="h-6 w-6" />
-              </span>
-              <h3 className="relative mt-5 font-display text-lg font-semibold text-foreground">
-                {s.title}
-              </h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
-                {s.desc}
-              </p>
+              {/* Icon */}
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                <s.icon className="h-7 w-7" />
+              </div>
+
+              {/* Content */}
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
+
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{s.desc}</p>
+              </div>
+
+              {/* Right Side Button */}
               <a
                 href="#consultation"
-                className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-cta"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-cta md:ml-6"
               >
-                Learn more
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                Learn More
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </article>
           ))}
         </div>
+        {/* </div> */}
       </div>
     </section>
   );
@@ -745,10 +692,13 @@ function SuccessStories() {
         />
 
         {/* <div className="relative mx-auto mt-16 aspect-[16/9] w-full max-w-8xl rounded-3xl border border-border   p-4 bg-[#c5d0dd] shadow-soft md:p-10"> */}
-        <div className="relative mx-auto mt-16 w-full max-w-8xl rounded-3xl border border-border bg-[#c5d0dd] p-4 shadow-soft aspect-[4/5] lg:aspect-[16/9] md:p-10">
+        <div className="relative mx-auto mt-16 w-full max-w-8xl rounded-3xl border border-border bg-[#c5d0dd] p-2 shadow-soft aspect-[14/9] md:p-10">
           <WorldMap />
         </div>
-
+        {/* 
+ <div className="relative mx-auto mt-16 w-full max-w-8xl rounded-3xl border border-border bg-[#c5d0dd] p-4 shadow-soft h-[500px] sm:h-[600px] md:h-auto md:aspect-[14/9] md:p-10">
+          <WorldMap />
+        </div> */}
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-4">
           {[
             { k: "20+", v: "Countries" },
@@ -809,59 +759,6 @@ function Process() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Why choose us ---------- */
-
-const WHY = [
-  {
-    icon: ShieldCheck,
-    t: "Government Approved",
-    d: "Fully licensed for immigration & overseas recruitment.",
-  },
-  { icon: Wallet, t: "Transparent Pricing", d: "Fixed fees, itemized quotes — no hidden charges." },
-  { icon: UserCheck, t: "Experienced Consultants", d: "Advisors with 10+ years of case success." },
-  { icon: Clock, t: "Fast Processing", d: "Structured pipelines that minimize delays." },
-  { icon: BadgeCheck, t: "No Hidden Fees", d: "Every cost disclosed before you sign." },
-  { icon: Briefcase, t: "Dedicated Case Manager", d: "One point of contact, start to finish." },
-  { icon: Headphones, t: "24/7 Support", d: "Around-the-clock help in your time zone." },
-  { icon: LifeBuoy, t: "Post-arrival Care", d: "Support that doesn't end at the airport." },
-];
-
-function WhyUs() {
-  return (
-    <section className="bg-primary py-24 text-primary-foreground md:py-32">
-      <div className="container-page">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/5 px-3 py-1 text-xs font-medium text-primary-foreground/80">
-            <Sparkles className="h-3.5 w-3.5 text-gold" />
-            Why choose IASBL
-          </div>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            The difference is in the details.
-          </h2>
-          <p className="mt-4 text-base text-primary-foreground/75 md:text-lg">
-            Immigration is complex. Our operating model removes friction so you can focus on what
-            comes next.
-          </p>
-        </div>
-        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w) => (
-            <div
-              key={w.t}
-              className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-6 backdrop-blur-sm"
-            >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold/20 text-gold">
-                <w.icon className="h-5 w-5" />
-              </span>
-              <h3 className="mt-5 font-display text-base font-semibold">{w.t}</h3>
-              <p className="mt-1.5 text-sm text-primary-foreground/70">{w.d}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -996,7 +893,7 @@ function Contact() {
             title="IASBL head office"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d912.5356255589705!2d90.42297269919737!3d23.813531199999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c71ddb93ac07%3A0xb063436d05b297d9!2sAsia%20Tours%20and%20Travels!5e0!3m2!1sen!2sbd!4v1783334349866!5m2!1sen!2sbd"
             loading="lazy"
-            className="h-full w-full border-0 rounded-3xl"
+            className="h-[400px] lg:h-full w-full border-0 rounded-3xl"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
@@ -1132,12 +1029,10 @@ function HomePage() {
       <Navigation />
       <main>
         <Hero />
-        <TrustBar />
         <About />
         <Services />
         <SuccessStories />
         <Process />
-        <WhyUs />
         <Reviews />
         <FAQ />
         <Contact />

@@ -361,8 +361,8 @@ function About() {
   ];
   return (
     <section id="about" className="py-24 md:py-32 overflow-x-hidden">
-      <div className="container-page grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
+      <div className="container-page">
+        <div className="lg:w-3xl mx-auto">
           <SectionHeader
             align="left"
             eyebrow="We are IASBL"
